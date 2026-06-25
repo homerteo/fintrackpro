@@ -1,0 +1,88 @@
+.dashboard {
+  padding: 2rem;
+  font-family: sans-serif;
+
+  &__title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #1a1a2e;
+  }
+
+  &__balance {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+
+    &-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    &-amount {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    &--positivo {
+      background-color: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    &--negativo {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+  }
+
+  &__cards {
+    display: flex;
+    gap: 1.5rem;
+  }
+}
+
+.alert-banner {
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  background-color: #fef9c3;
+  border-left: 4px solid #ca8a04;
+  color: #713f12;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.card {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  &__amount {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  &--ingresos {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+
+  &--gastos {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+}
