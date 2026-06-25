@@ -1,27 +1,35 @@
 <div class="dashboard">
   <h1 class="dashboard__title">FinTrackPro</h1>
 
-  <div class="dashboard__balance" [class.dashboard__balance--positivo]="balanceNeto() >= 0" [class.dashboard__balance--negativo]="balanceNeto() < 0">
-    <span class="dashboard__balance-label">Balance Total</span>
-    <span class="dashboard__balance-amount">{{ balanceNeto() | number:'1.2-2' }}</span>
+  <div class="dashboard__layout">
+    <aside class="dashboard__panel">
+      <div class="dashboard__balance" [class.dashboard__balance--positivo]="balanceNeto() >= 0" [class.dashboard__balance--negativo]="balanceNeto() < 0">
+        <span class="dashboard__balance-label">Balance Total</span>
+        <span class="dashboard__balance-amount">{{ balanceNeto() | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="dashboard__cards">
+        <div class="card card--ingresos">
+          <span class="card__label">Total Ingresos</span>
+          <span class="card__amount">{{ totalIngresos() | number:'1.2-2' }}</span>
+        </div>
+
+        <div class="card card--gastos">
+          <span class="card__label">Total Egresos</span>
+          <span class="card__amount">{{ totalGastos() | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      @if (mensajeAlerta()) {
+        <div class="alert-banner">
+          {{ mensajeAlerta() }}
+        </div>
+      }
+    </aside>
+
+    <section class="dashboard__tabla">
+      <app-tabla-transacciones [transacciones]="transacciones()"/>
+    </section>
   </div>
-
-  <div class="dashboard__cards">
-    <div class="card card--ingresos">
-      <span class="card__label">Total Ingresos</span>
-      <span class="card__amount">{{ totalIngresos() | number:'1.2-2' }}</span>
-    </div>
-
-    <div class="card card--gastos">
-      <span class="card__label">Total Egresos</span>
-      <span class="card__amount">{{ totalGastos() | number:'1.2-2' }}</span>
-    </div>
-  </div>
-
-  @if (mensajeAlerta()) {
-    <div  class="alert-banner">
-      {{ mensajeAlerta() }}
-    </div>
-  }
 </div>
 

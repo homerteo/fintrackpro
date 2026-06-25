@@ -4,6 +4,7 @@ export interface Transaction {
   monto: number;
   categoria: Categoria;
   tipo: 'Ingreso' | 'Gasto';
+  fechaFormateada?: string;
 }
 
 export enum Categoria {

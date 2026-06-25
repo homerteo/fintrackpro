@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: sans-serif;
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #1e3a8a;
+    color: #ffffff;
+
+    th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #e5e7eb;
+      transition: background-color 0.15s ease;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: #f0f9ff;
+      }
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      color: #374151;
+      white-space: nowrap;
+    }
+  }
+}

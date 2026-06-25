@@ -33,7 +33,8 @@ export class TransactionStreamService {
       timestamp: dto.timestamp,
       monto: dto.monto,
       categoria: dto.categoria as Categoria,
-      tipo: dto.tipo as 'Ingreso' | 'Gasto'
+      tipo: dto.tipo as 'Ingreso' | 'Gasto',
+      fechaFormateada: new Date(dto.timestamp).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })
     };
   }
 }

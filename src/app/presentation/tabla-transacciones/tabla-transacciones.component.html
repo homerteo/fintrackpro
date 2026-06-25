@@ -1,0 +1,20 @@
+<table>
+  <thead>
+    <tr>
+      @for (cell of columnas; track $index) {
+        <th scope="col">{{ cell }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+
+    @for (cell of transacciones(); track cell.id) {
+      <tr >
+        <td scope="row">{{cell.fechaFormateada}}</td>
+        <td>{{ cell.tipo }}</td>
+        <td>{{cell.categoria}}</td>
+        <td>{{cell.monto}}</td>
+      </tr>
+    }
+  </tbody>
+</table>

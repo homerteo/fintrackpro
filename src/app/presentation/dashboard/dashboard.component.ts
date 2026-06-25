@@ -2,11 +2,12 @@ import { Component, inject, computed, ChangeDetectionStrategy, effect } from '@a
 import { DecimalPipe } from '@angular/common';
 import { TransactionDomainService } from './../../core/services/transaction-domain.service';
 import { AlertDomainService } from './../../core/services/alert-domain.service';
+import { TablaTransaccionesComponent } from './../tabla-transacciones/tabla-transacciones.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, TablaTransaccionesComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -35,4 +36,5 @@ export class DashboardComponent {
   public readonly totalIngresos = computed(() => this.totals().ingresos);
   public readonly totalGastos = computed(() => this.totals().gastos);
   public readonly balanceNeto = computed(() => this.totalIngresos() - this.totalGastos());
+  public readonly transacciones = computed(() => this.transactionsSignal());
 }
