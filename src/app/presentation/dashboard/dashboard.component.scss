@@ -12,15 +12,43 @@
     padding: 2rem;
   }
 
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin-bottom: 1.25rem;
+
+    @media (min-width: 640px) {
+      margin-bottom: 1.5rem;
+    }
+  }
+
   &__title {
     font-size: 1.25rem;
-    margin-bottom: 1.25rem;
     color: #1a1a2e;
+    margin: 0;
     flex-shrink: 0;
 
     @media (min-width: 640px) {
       font-size: 1.5rem;
-      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__logout {
+    padding: 0.45rem 1rem;
+    background-color: transparent;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+
+    &:hover {
+      border-color: #991b1b;
+      color: #991b1b;
     }
   }
 

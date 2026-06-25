@@ -1,0 +1,35 @@
+<div class="login">
+  <div class="login__card">
+    <h1 class="login__title">FinTrackPro</h1>
+    <p class="login__subtitle">Inicia sesión para continuar</p>
+
+    <form class="login__form" (ngSubmit)="login()">
+      <div class="login__field">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          type="text"
+          [(ngModel)]="usuario"
+          name="usuario"
+          placeholder="Ingresa tu usuario"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="login__field">
+        <label for="contrasena">Contraseña</label>
+        <input
+          id="contrasena"
+          type="password"
+          [(ngModel)]="contrasena"
+          name="contrasena"
+          placeholder="Ingresa tu contraseña"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" class="login__btn" (click)="login()">Iniciar sesión</button>
+    </form>
+  </div>
+</div>
+

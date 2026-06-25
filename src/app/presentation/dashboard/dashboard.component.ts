@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { TransactionDomainService } from './../../core/services/transaction-domain.service';
 import { AlertDomainService } from './../../core/services/alert-domain.service';
 import { TablaTransaccionesComponent } from './../tabla-transacciones/tabla-transacciones.component';
+import { AuthService } from './../../core/services/auth.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,6 +16,7 @@ import { TablaTransaccionesComponent } from './../tabla-transacciones/tabla-tran
 export class DashboardComponent {
   private readonly transactionDomainService = inject(TransactionDomainService);
   private readonly alertDomainService = inject(AlertDomainService);
+  private readonly authService = inject(AuthService);
   private readonly transactionsSignal = this.transactionDomainService.transactions;
 
   public readonly mensajeAlerta = this.alertDomainService.alertaMensaje;
@@ -37,4 +39,8 @@ export class DashboardComponent {
   public readonly totalGastos = computed(() => this.totals().gastos);
   public readonly balanceNeto = computed(() => this.totalIngresos() - this.totalGastos());
   public readonly transacciones = computed(() => this.transactionsSignal());
+
+  logout() {
+    this.authService.logout();
+  }
 }
