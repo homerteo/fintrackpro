@@ -1,8 +1,8 @@
 import { Injectable, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Observable, Subject, timer } from 'rxjs';
-import { TransactionDTO } from './../dtos/transaction';
-import { Categoria } from './../../core/models/transaction.model';
+import { TransactionDTO } from './transaction.dto';
+import { Categoria } from '../domain/transaction.model';
 
 @Injectable({
   providedIn: 'root'
@@ -26,7 +26,7 @@ export class TransactionStreamService {
     if (typeof Worker !== 'undefined') {
       // Ojo a la extensión: al instanciar workers en Angular modernos con Vite,
       // se suele apuntar al archivo sin la extensión .ts directamente o dejas que el bundler lo resuelva.
-      this.worker = new Worker(new URL('./../workers/transaction-mapper.worker', import.meta.url), {
+      this.worker = new Worker(new URL('./transaction-mapper.worker', import.meta.url), {
         type: 'module'
       });
 

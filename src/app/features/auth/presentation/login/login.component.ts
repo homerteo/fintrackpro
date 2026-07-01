@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AuthService } from './../../core/services/auth.service';
+import { AuthService } from '../../../../core/auth/auth.service';
 import { Router} from '@angular/router'
 
 @Component({

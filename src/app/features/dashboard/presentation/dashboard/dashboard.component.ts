@@ -1,9 +1,9 @@
 import { Component, inject, computed, ChangeDetectionStrategy, effect } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { TransactionDomainService } from './../../core/services/transaction-domain.service';
-import { AlertDomainService } from './../../core/services/alert-domain.service';
-import { TablaTransaccionesComponent } from './../tabla-transacciones/tabla-transacciones.component';
-import { AuthService } from './../../core/services/auth.service';
+import { TransactionDomainService } from '../../domain/transaction-domain.service';
+import { AlertDomainService } from '../../domain/alert-domain.service';
+import { TablaTransaccionesComponent } from '../tabla-transacciones/tabla-transacciones.component';
+import { AuthService } from '../../../../core/auth/auth.service';
 
 @Component({
   selector: 'app-dashboard',

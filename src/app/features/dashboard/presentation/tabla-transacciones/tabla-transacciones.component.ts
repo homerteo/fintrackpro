@@ -1,5 +1,5 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
-import { Transaction } from '../../core/models/transaction.model';
+import { Transaction } from '../../domain/transaction.model';
 
 @Component({
   selector: 'app-tabla-transacciones',
