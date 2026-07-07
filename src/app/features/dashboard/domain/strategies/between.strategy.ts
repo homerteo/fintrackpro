@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { RuleStrategy } from '../models/rule-strategy.interface';
+import { RuleStrategy, UIConfig } from '../models/rule-strategy.interface';
 import { Transaction } from '../transaction.model';
 import { Rule } from '../models/rule.model';
 
@@ -12,4 +12,9 @@ export class BetweenStrategy implements RuleStrategy {
     const [min, max] = regla.valor as [number, number];
     return valorTransaccion >= min && valorTransaccion <= max;
   }
+
+  readonly uiConfig: UIConfig = {
+    label: 'Entre',
+    tipoInput: 'range'
+  };
 }

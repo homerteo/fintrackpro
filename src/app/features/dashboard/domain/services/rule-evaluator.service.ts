@@ -38,15 +38,15 @@ export class RuleEvaluatorService {
       estrategia: this.getStrategy(regla.operador)
     }));
 
-    // Cortocircuito lógico: si una regla falla, no evalúa las demás
+    // Cortocircuito lógico: la transacción es anómala si cumple AL MENOS UNA regla
     return (transaccion: Transaction) => {
-      return reglasConEstrategia.every(({ regla, estrategia }) =>
+      return reglasConEstrategia.some(({ regla, estrategia }) =>
         estrategia.evaluar(transaccion, regla)
       );
     };
   }
 
-  private getStrategy(operador: string): RuleStrategy {
+  public getStrategy(operador: string): RuleStrategy {
     const strategy = this.strategiesMap.get(operador);
     if (!strategy) {
       throw new Error(`No se encontró estrategia para el operador: ${operador}`);

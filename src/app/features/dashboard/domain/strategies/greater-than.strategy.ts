@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { RuleStrategy } from '../models/rule-strategy.interface';
+import { RuleStrategy, UIConfig } from '../models/rule-strategy.interface';
 import { Transaction } from '../transaction.model';
 import { Rule } from '../models/rule.model';
 
@@ -11,4 +11,9 @@ export class GreaterThanStrategy implements RuleStrategy {
     const valorTransaccion = transaccion[regla.campo as keyof Transaction] as number;
     return valorTransaccion > (regla.valor as number);
   }
+
+  readonly uiConfig: UIConfig = {
+    label: 'Mayor que',
+    tipoInput: 'single'
+  };
 }

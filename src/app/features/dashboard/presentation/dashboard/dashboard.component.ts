@@ -2,6 +2,7 @@ import { Component, inject, computed, ChangeDetectionStrategy, effect } from '@a
 import { DecimalPipe } from '@angular/common';
 import { AlertDomainService } from '../../domain/services/alert-domain.service';
 import { TablaTransaccionesComponent } from '../tabla-transacciones/tabla-transacciones.component';
+import { RuleFormComponentComponent } from '../rule-form-component/rule-form-component.component';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { TransactionDomainService } from '../../domain/services/transaction-domain.service';
 import { RuleDomainService } from '../../domain/services/rule-domain-service.service';
@@ -9,7 +10,7 @@ import { RuleEvaluatorService } from '../../domain/services/rule-evaluator.servi
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [DecimalPipe, TablaTransaccionesComponent],
+  imports: [DecimalPipe, TablaTransaccionesComponent, RuleFormComponentComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
