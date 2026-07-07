@@ -1,6 +1,7 @@
 :host {
   display: block;
   overflow-x: auto;
+  contain: content;
 }
 
 table {
@@ -8,6 +9,10 @@ table {
   border-collapse: collapse;
   font-size: 0.9rem;
   font-family: sans-serif;
+  table-layout: fixed;
+  th:nth-child(1) { width: 20%; } /* ID o Tipo */
+  th:nth-child(2) { width: 40%; } /* Categoría o Detalle */
+  th:nth-child(3) { width: 40%; } /* Monto y Fecha */
 
   thead {
     position: sticky;
@@ -30,7 +35,7 @@ table {
   tbody {
     tr {
       border-bottom: 1px solid #e5e7eb;
-      transition: background-color 0.15s ease;
+      animation: fade-to-white 1s both;
 
       &:last-child {
         border-bottom: none;
@@ -46,5 +51,23 @@ table {
       color: #374151;
       white-space: nowrap;
     }
+  }
+}
+
+@keyframes fade-to-white {
+  0% {
+    background-color: #b6d6fe;
+  }
+  25% {
+    background-color: #cae1fc;
+  }
+  50% {
+    background-color: rgb(218, 234, 252);
+  }
+  75% {
+    background-color: rgb(236, 242, 250);
+  }
+  100% {
+    background-color: #ffffff;
   }
 }

@@ -9,7 +9,7 @@
   <tbody>
 
     @for (cell of transacciones(); track cell.id) {
-      <tr >
+      <tr [style.animation-delay.ms]="$index * 30">
         <td scope="row">{{cell.fechaFormateada}}</td>
         <td>{{ cell.tipo }}</td>
         <td>{{cell.categoria}}</td>
